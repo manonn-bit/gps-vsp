@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GPS VSP — 45 km/h</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css"
+  />
+</head>
+<body>
+  <h1>GPS pour voiture sans permis</h1>
+  <p>Ouvre ce fichier sur ton navigateur pour utiliser l'application GPS spéciale 45 km/h 🚗</p>
+
+  <div id="map" style="width:100%;height:80vh;"></div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin="">
+  </script>
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+
+  <script>
+    const map = L.map('map').setView([43.433, 6.735], 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution:'© OpenStreetMap'
+    }).addTo(map);
+
+    let control = L.Routing.control({
+      waypoints: [],
+      routeWhileDragging: true,
+      addWaypoints: true
+    }).addTo(map);
+  </script>
+</body>
+</html>
